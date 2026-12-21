@@ -20,6 +20,7 @@ def misc_patches(file_manager: FileManager) -> None:
     _add_area_intro_message_oubliette_gateway(file_manager)
     _respawn_data_shrine_03_alimbic_turrets(file_manager)
     _add_custom_subterranean_platform_trigger(file_manager)
+    _auto_activate_sic_transit_door_locking_trigger(file_manager)
 
 
 def _disable_message_prompts(file_manager: FileManager) -> None:
@@ -93,3 +94,11 @@ def _add_custom_subterranean_platform_trigger(file_manager: FileManager) -> None
 
     current_trigger.child_id = new_trigger.entity_id
     current_trigger.child_message = Message.ACTIVATE
+
+
+def _auto_activate_sic_transit_door_locking_trigger(file_manager: FileManager) -> None:
+    entity_file = file_manager.get_entity_file("Arcterra", "Sic Transit")
+
+    # Automatically activate the door locking trigger from anywhere in the room rather from the entrance
+    door_locking_trigger = entity_file.get_entity(20, TriggerVolume)
+    door_locking_trigger.subtype = TriggerVolumeType.AUTOMATIC
